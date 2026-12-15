@@ -14,8 +14,7 @@ import io.jsonwebtoken.security.Keys;
 public class JwtUtil {
     private final Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256);
 
-    private final long Expiration_Time = 1000*60*60*24; //For 24 hours
-
+    private final long Expiration_Time = 1000*60*60*24; //For 24 hrs
     public String generateToken(String email){
 
         return Jwts.builder()
