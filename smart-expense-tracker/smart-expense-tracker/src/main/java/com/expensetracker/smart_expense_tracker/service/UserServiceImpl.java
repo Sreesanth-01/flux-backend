@@ -3,8 +3,8 @@ package com.expensetracker.smart_expense_tracker.service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.expensetracker.smart_expense_tracker.dto.LoginRequest;
-import com.expensetracker.smart_expense_tracker.dto.SignUpRequest;
+import com.expensetracker.smart_expense_tracker.dto.request.LoginRequest;
+import com.expensetracker.smart_expense_tracker.dto.request.SignUpRequest;
 import com.expensetracker.smart_expense_tracker.model.User;
 import com.expensetracker.smart_expense_tracker.repository.UserRepo;
 import com.expensetracker.smart_expense_tracker.security.JwtUtil;

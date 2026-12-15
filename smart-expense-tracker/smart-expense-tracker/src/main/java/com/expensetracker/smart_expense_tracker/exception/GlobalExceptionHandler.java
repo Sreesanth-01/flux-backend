@@ -8,7 +8,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import com.expensetracker.smart_expense_tracker.dto.ErrorResponse;
+import com.expensetracker.smart_expense_tracker.dto.response.ErrorResponse;
 
 import jakarta.servlet.http.HttpServletRequest;
 

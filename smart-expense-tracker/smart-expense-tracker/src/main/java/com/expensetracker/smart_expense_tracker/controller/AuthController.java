@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.expensetracker.smart_expense_tracker.dto.LoginRequest;
-import com.expensetracker.smart_expense_tracker.dto.SignUpRequest;
+import com.expensetracker.smart_expense_tracker.dto.request.LoginRequest;
+import com.expensetracker.smart_expense_tracker.dto.request.SignUpRequest;
 import com.expensetracker.smart_expense_tracker.service.UserService;
 
 import jakarta.validation.Valid;

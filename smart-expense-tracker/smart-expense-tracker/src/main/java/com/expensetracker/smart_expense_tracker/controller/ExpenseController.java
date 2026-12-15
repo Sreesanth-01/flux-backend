@@ -20,13 +20,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.expensetracker.smart_expense_tracker.dto.ApiResponse;
-import com.expensetracker.smart_expense_tracker.dto.CategorySummaryResponse;
-import com.expensetracker.smart_expense_tracker.dto.DailySummaryResponse;
-import com.expensetracker.smart_expense_tracker.dto.ExpenseRequest;
-import com.expensetracker.smart_expense_tracker.dto.MonthlySummaryResponse;
-import com.expensetracker.smart_expense_tracker.dto.UpdateExpenseRequest;
-import com.expensetracker.smart_expense_tracker.dto.YearlySummaryResponse;
+import com.expensetracker.smart_expense_tracker.dto.request.ExpenseRequest;
+import com.expensetracker.smart_expense_tracker.dto.request.UpdateExpenseRequest;
+import com.expensetracker.smart_expense_tracker.dto.response.ApiResponse;
+import com.expensetracker.smart_expense_tracker.dto.response.CategorySummaryResponse;
+import com.expensetracker.smart_expense_tracker.dto.response.DailySummaryResponse;
+import com.expensetracker.smart_expense_tracker.dto.response.MonthlySummaryResponse;
+import com.expensetracker.smart_expense_tracker.dto.response.YearlySummaryResponse;
 import com.expensetracker.smart_expense_tracker.model.Expense;
 import com.expensetracker.smart_expense_tracker.service.ExpenseServiceImpl;
 

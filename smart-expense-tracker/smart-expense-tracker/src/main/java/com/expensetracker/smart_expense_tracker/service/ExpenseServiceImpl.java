@@ -11,12 +11,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import com.expensetracker.smart_expense_tracker.dto.CategorySummaryResponse;
-import com.expensetracker.smart_expense_tracker.dto.DailySummaryResponse;
-import com.expensetracker.smart_expense_tracker.dto.ExpenseRequest;
-import com.expensetracker.smart_expense_tracker.dto.MonthlySummaryResponse;
-import com.expensetracker.smart_expense_tracker.dto.UpdateExpenseRequest;
-import com.expensetracker.smart_expense_tracker.dto.YearlySummaryResponse;
+import com.expensetracker.smart_expense_tracker.dto.request.ExpenseRequest;
+import com.expensetracker.smart_expense_tracker.dto.request.UpdateExpenseRequest;
+import com.expensetracker.smart_expense_tracker.dto.response.CategorySummaryResponse;
+import com.expensetracker.smart_expense_tracker.dto.response.DailySummaryResponse;
+import com.expensetracker.smart_expense_tracker.dto.response.MonthlySummaryResponse;
+import com.expensetracker.smart_expense_tracker.dto.response.YearlySummaryResponse;
 import com.expensetracker.smart_expense_tracker.exception.ResourceNotFoundException;
 import com.expensetracker.smart_expense_tracker.model.Expense;
 import com.expensetracker.smart_expense_tracker.model.User;

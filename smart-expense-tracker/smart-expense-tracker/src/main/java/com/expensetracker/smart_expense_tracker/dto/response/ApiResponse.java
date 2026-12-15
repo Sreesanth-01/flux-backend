@@ -1,4 +1,4 @@
-package com.expensetracker.smart_expense_tracker.dto;
+package com.expensetracker.smart_expense_tracker.dto.response;
 
 import java.time.LocalDateTime;
 
