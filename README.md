@@ -7,3 +7,5 @@ Tech stack : SpringBoot(Backend),ReactJs(Frontend), MySQL(DB),Tailwind CSS.
 
 Status : Backend development done
 
+Frontend Repo : https://github.com/Sreesanth-01/flux-frontend
+
