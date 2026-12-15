@@ -1,9 +1,26 @@
 package com.expensetracker.smart_expense_tracker.dto.request;
 
-import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
-@Data
+
+
 public class AiChatRequest {
-    String message;
+    @JsonProperty("message")
+    private String message;
+
+    public AiChatRequest() {
+    }
+
+    public AiChatRequest(String message) {
+        this.message = message;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
 
 }
