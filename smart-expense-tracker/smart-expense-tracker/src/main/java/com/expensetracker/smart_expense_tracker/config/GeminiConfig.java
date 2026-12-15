@@ -8,10 +8,11 @@ import org.springframework.web.client.RestClient;
 public class GeminiConfig{
 
     @Bean 
-    public RestClient geminiClient(RestClient.Builder builder){
-        
-        return builder.baseUrl("https://generativelanguage.googleapis.com")
-                        .build();
+    public RestClient geminiClient(){
+
+        return RestClient.builder().
+                baseUrl("https://generativelanguage.googleapis.com")
+                .build();
 
     }
 }
