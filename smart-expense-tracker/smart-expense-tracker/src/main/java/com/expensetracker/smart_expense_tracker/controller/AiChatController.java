@@ -52,9 +52,7 @@ public class AiChatController {
     System.out.println("Calling Gemini service now...");
 
     try {
-        String reply = aiChatService.generateResponse(
-                request.getMessage()
-        );
+        String reply = aiChatService.generateResponse(request.getMessage(), request.getHistory());
 
         System.out.println("Gemini response received");
 
