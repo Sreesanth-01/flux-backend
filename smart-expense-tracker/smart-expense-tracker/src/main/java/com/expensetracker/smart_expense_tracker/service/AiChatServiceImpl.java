@@ -1,5 +1,6 @@
 package com.expensetracker.smart_expense_tracker.service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -8,6 +9,8 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
+
+import com.expensetracker.smart_expense_tracker.dto.request.AiChatRequest;
 
 import tools.jackson.databind.JsonNode;
 
@@ -27,21 +30,42 @@ public class AiChatServiceImpl implements AiChatService {
     }
 
     @Override 
-    public String generateResponse(String message){
+    public String generateResponse(String message, List<AiChatRequest.ChatMessage> history){
 
         String endpoint = "v1beta/models/" + model +":generateContent";
 
-        Map<String,Object> requestBody = Map.of(
-            "contents", List.of(
+       List<Map<String,Object>> contents = new ArrayList<>();
+
+       if(history!=null){
+        for(AiChatRequest.ChatMessage chatMessage : history){   //add previous messages
+            String role = chatMessage.getRole();
+
+            contents.add(
                 Map.of(
-                    "parts",List.of(
+                    "role","user".equals(role) ? "user" : "model",
+
+                    "parts", List.of(
                         Map.of(
-                            "text",message
+                            "text",chatMessage.getContent()
                         )
                     )
                 )
+            );
+
+            
+        }
+    }
+    contents.add(                                   //Add current user message
+        Map.of(
+            "role", "user",
+            "parts", List.of(
+                Map.of("text",message)
             )
-        );
+        )
+    );
+    Map<String, Object> requestBody = Map.of(
+        "contents",contents
+    );
 
         try {
             JsonNode response = restClient.post()
