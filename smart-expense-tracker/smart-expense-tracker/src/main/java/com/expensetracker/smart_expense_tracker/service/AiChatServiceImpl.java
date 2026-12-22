@@ -64,6 +64,13 @@ public class AiChatServiceImpl implements AiChatService {
         )
     );
     Map<String, Object> requestBody = Map.of(
+        "systemInstruction", Map.of(
+            "parts",List.of(
+                Map.of(
+                    "text","You are FLUX AI, a helpful assistant inside a Smart Expense Tracker. Help users understand budgetting, saving, expenses, and personal finance basics. Keep answers clear, practical and beginner-friendly. Do not claim to know a user's financial data unless it is provided in the conversation"
+                )
+            )
+        ),
         "contents",contents
     );
 
