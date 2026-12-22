@@ -23,7 +23,7 @@ public class AiChatController {
 
     @PostMapping("/chat")
     public ResponseEntity<Object> chat(@RequestBody AiChatRequest request, @AuthenticationPrincipal String email){
-        
+        System.out.println("Logged in user :"+email);
         if (request == null) {
         return ResponseEntity.badRequest()
                 .body("Request body is missing");
