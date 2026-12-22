@@ -1,6 +1,7 @@
 package com.expensetracker.smart_expense_tracker.controller;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,7 +22,7 @@ public class AiChatController {
     }
 
     @PostMapping("/chat")
-    public ResponseEntity<Object> chat(@RequestBody AiChatRequest request){
+    public ResponseEntity<Object> chat(@RequestBody AiChatRequest request, @AuthenticationPrincipal String email){
         
         if (request == null) {
         return ResponseEntity.badRequest()
