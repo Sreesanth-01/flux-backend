@@ -1,24 +1,29 @@
 package com.expensetracker.smart_expense_tracker.controller;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.expensetracker.smart_expense_tracker.dto.request.AiChatRequest;
 import com.expensetracker.smart_expense_tracker.dto.response.AiChatResponse;
 import com.expensetracker.smart_expense_tracker.service.AiChatService;
+import com.expensetracker.smart_expense_tracker.service.RateLimitService;
 
 
 @RestController 
 @RequestMapping("/api/ai")
 public class AiChatController {
     private final AiChatService aiChatService;
+    private final RateLimitService rateLimitService;
 
-    public AiChatController(AiChatService aiChatService){
+    public AiChatController(AiChatService aiChatService, RateLimitService rateLimitService){
         this.aiChatService = aiChatService;
+        this.rateLimitService = rateLimitService;
     }
 
     @PostMapping("/chat")
@@ -51,6 +56,10 @@ public class AiChatController {
     }
 
     System.out.println("Calling Gemini service now...");
+
+    if(!rateLimitService.isAllowed(email)){
+        throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS,"Toomany requests. Please try again later");
+    }
 
     try {
         String reply = aiChatService.generateResponse(request.getMessage(), request.getHistory());

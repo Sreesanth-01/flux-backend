@@ -11,10 +11,11 @@ import org.springframework.stereotype.Service;
 public class RateLimitService {
     private final Map<String,List<Long>> requests = new ConcurrentHashMap<>();
 
-    private final int MAX_REQUESTS = 10;
+    private final int MAX_REQUESTS = 6;
     private final long TIME_WINDOW = 60_000;
 
     public boolean isAllowed(String email){
+        System.out.println("Rate limiter called for: " + email);
         long currentTime = System.currentTimeMillis();
 
         requests.putIfAbsent(email, new ArrayList<>());
@@ -23,8 +24,11 @@ public class RateLimitService {
 
         synchronized(userRequests){
             userRequests.removeIf(time-> currentTime-time >= TIME_WINDOW);
-
+             System.out.println(
+            "Current request count: " + userRequests.size()
+        );
             if(userRequests.size()>=MAX_REQUESTS){
+                System.out.println("RATE LIMIT EXCEEDED!");
                 return false;
             }
 
